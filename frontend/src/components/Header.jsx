@@ -14,7 +14,7 @@ const Header = () => {
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <div className="text-2xl font-bold text-teal-600">
+            <div className="text-2xl font-bold text-purple-600">
               GARG ELECTRONICS
             </div>
           </Link>
@@ -24,7 +24,7 @@ const Header = () => {
             <Link
               to="/"
               className={`text-base font-medium transition-colors ${
-                isActive('/') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+                isActive('/') ? 'text-purple-600' : 'text-gray-700 hover:text-purple-600'
               }`}
             >
               Home
@@ -32,7 +32,7 @@ const Header = () => {
             <Link
               to="/services"
               className={`text-base font-medium transition-colors ${
-                isActive('/services') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+                isActive('/services') ? 'text-purple-600' : 'text-gray-700 hover:text-purple-600'
               }`}
             >
               Services
@@ -40,7 +40,7 @@ const Header = () => {
             <Link
               to="/about"
               className={`text-base font-medium transition-colors ${
-                isActive('/about') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+                isActive('/about') ? 'text-purple-600' : 'text-gray-700 hover:text-purple-600'
               }`}
             >
               About Us
@@ -48,14 +48,14 @@ const Header = () => {
             <Link
               to="/contact"
               className={`text-base font-medium transition-colors ${
-                isActive('/contact') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+                isActive('/contact') ? 'text-purple-600' : 'text-gray-700 hover:text-purple-600'
               }`}
             >
               Contact
             </Link>
             <a
               href="tel:9565711092"
-              className="inline-flex items-center px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors shadow-md"
+              className="inline-flex items-center px-6 py-2.5 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors shadow-md"
             >
               <Phone className="w-4 h-4 mr-2" />
               Call Now
@@ -65,7 +65,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-gray-700 hover:text-teal-600 transition-colors"
+            className="md:hidden p-2 text-gray-700 hover:text-purple-600 transition-colors"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -79,7 +79,7 @@ const Header = () => {
                 to="/"
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
-                  isActive('/') ? 'text-teal-600' : 'text-gray-700'
+                  isActive('/') ? 'text-purple-600' : 'text-gray-700'
                 }`}
               >
                 Home
@@ -88,7 +88,7 @@ const Header = () => {
                 to="/services"
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
-                  isActive('/services') ? 'text-teal-600' : 'text-gray-700'
+                  isActive('/services') ? 'text-purple-600' : 'text-gray-700'
                 }`}
               >
                 Services
@@ -97,7 +97,7 @@ const Header = () => {
                 to="/about"
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
-                  isActive('/about') ? 'text-teal-600' : 'text-gray-700'
+                  isActive('/about') ? 'text-purple-600' : 'text-gray-700'
                 }`}
               >
                 About Us
@@ -106,14 +106,14 @@ const Header = () => {
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
-                  isActive('/contact') ? 'text-teal-600' : 'text-gray-700'
+                  isActive('/contact') ? 'text-purple-600' : 'text-gray-700'
                 }`}
               >
                 Contact
               </Link>
               <a
                 href="tel:9565711092"
-                className="inline-flex items-center justify-center px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+                className="inline-flex items-center justify-center px-6 py-2.5 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors"
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call Now

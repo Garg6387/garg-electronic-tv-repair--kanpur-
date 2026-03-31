@@ -51,7 +51,7 @@ const About = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-br from-teal-50 to-cyan-50">
+      <section className="relative py-16 md:py-24 bg-gradient-to-br from-purple-50 to-violet-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -86,12 +86,12 @@ const About = () => {
                 Founded by <strong>Mr. Puneet Garg</strong>, our journey began during the transformation from traditional CRT televisions to modern flat-screen technology. While others struggled to adapt, we invested in training, tools, and expertise to become masters of LCD, LED, and Smart TV technology.
               </p>
               <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="bg-teal-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-teal-600 mb-2">10,000+</div>
+                <div className="bg-purple-50 p-6 rounded-xl">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">10,000+</div>
                   <div className="text-gray-700 font-medium">TVs Repaired</div>
                 </div>
-                <div className="bg-teal-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-teal-600 mb-2">30+</div>
+                <div className="bg-purple-50 p-6 rounded-xl">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">30+</div>
                   <div className="text-gray-700 font-medium">Years Experience</div>
                 </div>
               </div>
@@ -108,7 +108,7 @@ const About = () => {
           </h2>
           <div className="relative">
             {/* Timeline Line */}
-            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-teal-200"></div>
+            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-purple-200"></div>
             
             {/* Timeline Items */}
             <div className="space-y-12">
@@ -117,7 +117,7 @@ const About = () => {
                   {/* Left Side (or Right on odd indexes) */}
                   <div className={`${index % 2 === 0 ? 'md:text-right' : 'md:order-2'}`}>
                     <div className="bg-white p-6 rounded-xl shadow-lg inline-block">
-                      <div className="text-4xl font-bold text-teal-600 mb-2">{milestone.year}</div>
+                      <div className="text-4xl font-bold text-purple-600 mb-2">{milestone.year}</div>
                       <h3 className="text-2xl font-bold text-gray-900 mb-3">{milestone.title}</h3>
                       <p className="text-gray-600">{milestone.description}</p>
                     </div>
@@ -125,7 +125,7 @@ const About = () => {
                   
                   {/* Timeline Dot */}
                   <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center justify-center">
-                    <div className="w-6 h-6 bg-teal-600 rounded-full border-4 border-white shadow-lg"></div>
+                    <div className="w-6 h-6 bg-purple-600 rounded-full border-4 border-white shadow-lg"></div>
                   </div>
                   
                   {/* Right Side (or Left on odd indexes) */}
@@ -148,45 +148,45 @@ const About = () => {
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-gradient-to-br from-teal-50 to-cyan-50 p-8 rounded-xl">
-              <Wrench className="w-12 h-12 text-teal-600 mb-4" />
+            <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-8 rounded-xl">
+              <Wrench className="w-12 h-12 text-purple-600 mb-4" />
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Specialized Expertise</h3>
               <p className="text-gray-700 mb-4">
                 We don't repair mobile phones or washing machines. We focus 100% on LED, LCD, OLED, and Smart TVs. This singular focus has made us experts in every aspect of modern television technology.
               </p>
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   Factory-trained technicians
                 </li>
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   Board-level repair capabilities
                 </li>
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   Smart TV software expertise
                 </li>
               </ul>
             </div>
 
-            <div className="bg-gradient-to-br from-teal-50 to-cyan-50 p-8 rounded-xl">
-              <Users className="w-12 h-12 text-teal-600 mb-4" />
+            <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-8 rounded-xl">
+              <Users className="w-12 h-12 text-purple-600 mb-4" />
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Quality Parts Sourcing</h3>
               <p className="text-gray-700 mb-4">
                 Over 30 years, we've built strong relationships with trusted suppliers in Delhi, Mumbai, and Chennai. We source high-quality A-grade parts, not cheap duplicates.
               </p>
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   Direct wholesale market sourcing
                 </li>
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   40-60% cost savings vs authorized centers
                 </li>
                 <li className="flex items-start">
-                  <span className="text-teal-600 mr-2">✓</span>
+                  <span className="text-purple-600 mr-2">✓</span>
                   120-day warranty on all parts
                 </li>
               </ul>
@@ -204,7 +204,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow text-center">
-                <div className="text-teal-600 mb-4 flex justify-center">{value.icon}</div>
+                <div className="text-purple-600 mb-4 flex justify-center">{value.icon}</div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{value.title}</h3>
                 <p className="text-gray-600">{value.description}</p>
               </div>
@@ -251,7 +251,7 @@ const About = () => {
       </section>
 
       {/* Commitment Section */}
-      <section className="py-16 bg-teal-600 text-white">
+      <section className="py-16 bg-purple-600 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Our Commitment to Kanpur

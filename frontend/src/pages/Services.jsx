@@ -116,7 +116,7 @@ const Services = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-16 md:py-20 bg-gradient-to-br from-teal-50 to-cyan-50">
+      <section className="relative py-16 md:py-20 bg-gradient-to-br from-purple-50 to-violet-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
             Our Expert Services
@@ -139,7 +139,7 @@ const Services = () => {
                 }`}
               >
                 <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
-                  <div className="text-teal-600 mb-4">{service.icon}</div>
+                  <div className="text-purple-600 mb-4">{service.icon}</div>
                   <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                     {service.title}
                   </h2>
@@ -229,7 +229,7 @@ const Services = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {processSteps.map((item, index) => (
               <div key={index} className="relative bg-white p-6 rounded-xl shadow-md">
-                <div className="absolute -top-4 -left-4 w-12 h-12 bg-teal-600 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
+                <div className="absolute -top-4 -left-4 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
                   {item.step}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2 mt-2">{item.title}</h3>
@@ -243,7 +243,7 @@ const Services = () => {
       {/* Pricing Banner */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-teal-600 to-cyan-600 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-2xl overflow-hidden shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-8 lg:p-12">
               <div className="text-white">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -269,7 +269,7 @@ const Services = () => {
                 </ul>
                 <a
                   href="tel:9565711092"
-                  className="inline-flex items-center px-8 py-4 bg-white text-teal-600 font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+                  className="inline-flex items-center px-8 py-4 bg-white text-purple-600 font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
                 >
                   Book Service Now
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -347,7 +347,7 @@ const Services = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:9565711092"
-              className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 text-white text-lg font-semibold rounded-xl hover:bg-teal-700 transition-colors shadow-lg"
+              className="inline-flex items-center justify-center px-8 py-4 bg-purple-600 text-white text-lg font-semibold rounded-xl hover:bg-purple-700 transition-colors shadow-lg"
             >
               Call: 9565711092
             </a>

@@ -59,11 +59,11 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-teal-50 to-cyan-50 py-16 md:py-24">
+      <section className="relative bg-gradient-to-br from-purple-50 to-violet-50 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-block bg-teal-100 text-teal-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <div className="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
                 Trusted Since 1996 ⭐
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
@@ -75,7 +75,7 @@ const Home = () => {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href="tel:9565711092"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 text-white text-lg font-semibold rounded-xl hover:bg-teal-700 transition-all shadow-lg hover:shadow-xl"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-purple-600 text-white text-lg font-semibold rounded-xl hover:bg-purple-700 transition-all shadow-lg hover:shadow-xl"
                 >
                   <Phone className="w-5 h-5 mr-2" />
                   Call: 9565711092
@@ -117,7 +117,7 @@ const Home = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-teal-600 mb-2">
+                <div className="text-3xl md:text-4xl font-bold text-purple-600 mb-2">
                   {stat.number}
                 </div>
                 <div className="text-gray-600 font-medium">{stat.label}</div>
@@ -144,7 +144,7 @@ const Home = () => {
                 key={index}
                 className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow"
               >
-                <div className="text-teal-600 mb-4">{feature.icon}</div>
+                <div className="text-purple-600 mb-4">{feature.icon}</div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{feature.title}</h3>
                 <p className="text-gray-600">{feature.description}</p>
               </div>
@@ -187,7 +187,7 @@ const Home = () => {
           <div className="text-center mt-10">
             <Link
               to="/services"
-              className="inline-flex items-center px-8 py-3 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+              className="inline-flex items-center px-8 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors"
             >
               View All Services
               <ArrowRight className="w-5 h-5 ml-2" />
@@ -197,7 +197,7 @@ const Home = () => {
       </section>
 
       {/* Pricing Banner */}
-      <section className="py-16 bg-gradient-to-r from-teal-600 to-cyan-600">
+      <section className="py-16 bg-gradient-to-r from-purple-600 to-violet-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="text-white">
@@ -209,7 +209,7 @@ const Home = () => {
               </p>
               <a
                 href="tel:9565711092"
-                className="inline-flex items-center px-8 py-4 bg-white text-teal-600 font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+                className="inline-flex items-center px-8 py-4 bg-white text-purple-600 font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
               >
                 <Phone className="w-5 h-5 mr-2" />
                 Book Service Now
@@ -256,7 +256,7 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:9565711092"
-              className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 text-white text-lg font-semibold rounded-xl hover:bg-teal-700 transition-colors shadow-lg"
+              className="inline-flex items-center justify-center px-8 py-4 bg-purple-600 text-white text-lg font-semibold rounded-xl hover:bg-purple-700 transition-colors shadow-lg"
             >
               <Phone className="w-5 h-5 mr-2" />
               Call: 9565711092
