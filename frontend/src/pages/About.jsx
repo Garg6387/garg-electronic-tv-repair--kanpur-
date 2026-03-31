@@ -240,9 +240,9 @@ const About = () => {
                 className="w-full h-80 object-cover"
               />
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Background Verified</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Background Verified Staff</h3>
                 <p className="text-gray-600">
-                  Every technician is police-verified for your safety and security. We prioritize your trust and peace of mind.
+                  Every technician is background verified for your safety and security. We prioritize your trust and peace of mind.
                 </p>
               </div>
             </div>
