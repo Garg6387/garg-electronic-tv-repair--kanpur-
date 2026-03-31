@@ -1,0 +1,129 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Phone, Menu, X } from 'lucide-react';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (path) => location.pathname === path;
+
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="text-2xl font-bold text-teal-600">
+              GARG ELECTRONICS
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <Link
+              to="/"
+              className={`text-base font-medium transition-colors ${
+                isActive('/') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+              }`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/services"
+              className={`text-base font-medium transition-colors ${
+                isActive('/services') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+              }`}
+            >
+              Services
+            </Link>
+            <Link
+              to="/about"
+              className={`text-base font-medium transition-colors ${
+                isActive('/about') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+              }`}
+            >
+              About Us
+            </Link>
+            <Link
+              to="/contact"
+              className={`text-base font-medium transition-colors ${
+                isActive('/contact') ? 'text-teal-600' : 'text-gray-700 hover:text-teal-600'
+              }`}
+            >
+              Contact
+            </Link>
+            <a
+              href="tel:9565711092"
+              className="inline-flex items-center px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors shadow-md"
+            >
+              <Phone className="w-4 h-4 mr-2" />
+              Call Now
+            </a>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 text-gray-700 hover:text-teal-600 transition-colors"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden py-4 border-t border-gray-200">
+            <nav className="flex flex-col space-y-4">
+              <Link
+                to="/"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-base font-medium transition-colors ${
+                  isActive('/') ? 'text-teal-600' : 'text-gray-700'
+                }`}
+              >
+                Home
+              </Link>
+              <Link
+                to="/services"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-base font-medium transition-colors ${
+                  isActive('/services') ? 'text-teal-600' : 'text-gray-700'
+                }`}
+              >
+                Services
+              </Link>
+              <Link
+                to="/about"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-base font-medium transition-colors ${
+                  isActive('/about') ? 'text-teal-600' : 'text-gray-700'
+                }`}
+              >
+                About Us
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-base font-medium transition-colors ${
+                  isActive('/contact') ? 'text-teal-600' : 'text-gray-700'
+                }`}
+              >
+                Contact
+              </Link>
+              <a
+                href="tel:9565711092"
+                className="inline-flex items-center justify-center px-6 py-2.5 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Call Now
+              </a>
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+};
+
+export default Header;
