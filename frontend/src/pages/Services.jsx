@@ -275,11 +275,11 @@ const Services = () => {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </a>
               </div>
-              <div>
+              <div className="relative h-80 lg:h-96 rounded-xl overflow-hidden">
                 <img
-                  src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/65y3cp24_1000035816.png"
+                  src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/e9vu89f6_1000036533.png"
                   alt="Affordable TV Repair Pricing"
-                  className="rounded-xl shadow-2xl"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
             </div>

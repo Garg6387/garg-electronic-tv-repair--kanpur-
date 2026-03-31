@@ -364,11 +364,11 @@ const Home = () => {
                 Book Service Now
               </a>
             </div>
-            <div className="relative">
+            <div className="relative h-80 lg:h-96 rounded-xl overflow-hidden">
               <img
                 src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/e9vu89f6_1000036533.png"
                 alt="TV Fixes Starts at ₹299"
-                className="rounded-xl shadow-2xl border border-gray-700"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>
