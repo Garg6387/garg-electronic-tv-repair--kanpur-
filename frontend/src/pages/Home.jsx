@@ -5,12 +5,9 @@ import { Phone, Clock, Shield, Wrench, CheckCircle, Star, ArrowRight, Calendar, 
 const Home = () => {
   const [bookingForm, setBookingForm] = useState({
     name: '',
-    phone: '',
-    tvBrand: '',
+    address: '',
     issue: '',
-    area: '',
-    preferredDate: '',
-    preferredTime: ''
+    contact: ''
   });
 
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
@@ -22,37 +19,35 @@ const Home = () => {
     });
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     
-    const message = `🔧 TV Repair Booking Request
-
-👤 Name: ${bookingForm.name}
-📱 Phone: ${bookingForm.phone}
-📺 TV Brand: ${bookingForm.tvBrand}
-⚠️ Issue: ${bookingForm.issue}
-📍 Area: ${bookingForm.area}
-📅 Preferred Date: ${bookingForm.preferredDate}
-⏰ Preferred Time: ${bookingForm.preferredTime}
-
-Please confirm the service.`;
-
-    const whatsappUrl = `https://wa.me/919565711092?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
-    
-    setIsFormSubmitted(true);
-    setTimeout(() => {
-      setBookingForm({
-        name: '',
-        phone: '',
-        tvBrand: '',
-        issue: '',
-        area: '',
-        preferredDate: '',
-        preferredTime: ''
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await fetch(`${BACKEND_URL}/api/send-booking`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bookingForm)
       });
-      setIsFormSubmitted(false);
-    }, 3000);
+
+      if (response.ok) {
+        setIsFormSubmitted(true);
+        setTimeout(() => {
+          setBookingForm({
+            name: '',
+            address: '',
+            issue: '',
+            contact: ''
+          });
+          setIsFormSubmitted(false);
+        }, 5000);
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Failed to submit booking. Please call us directly.');
+    }
   };
 
   const features = [
@@ -69,7 +64,7 @@ Please confirm the service.`;
     {
       icon: <Wrench className="w-8 h-8" />,
       title: 'Expert Technicians',
-      description: 'Factory-trained & certified TV repair specialists'
+      description: 'Factory-trained & certified TV repair specialists. Background verified for your safety.'
     },
     {
       icon: <CheckCircle className="w-8 h-8" />,
@@ -203,8 +198,8 @@ Please confirm the service.`;
                 <div className="mb-6">
                   <CheckCircle className="w-20 h-20 text-green-600 mx-auto" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Booking Sent!</h3>
-                <p className="text-gray-600">Opening WhatsApp... We'll contact you shortly!</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Your booking was successful!</h3>
+                <p className="text-gray-600">Our technician team will contact you shortly.</p>
               </div>
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-6">
@@ -226,63 +221,42 @@ Please confirm the service.`;
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-bold text-gray-900 mb-2">
-                      Phone Number *
+                    <label htmlFor="contact" className="block text-sm font-bold text-gray-900 mb-2">
+                      Contact Number *
                     </label>
                     <input
                       type="tel"
-                      id="phone"
-                      name="phone"
-                      value={bookingForm.phone}
+                      id="contact"
+                      name="contact"
+                      value={bookingForm.contact}
                       onChange={handleFormChange}
                       required
                       pattern="[0-9]{10}"
                       className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors"
-                      placeholder="10-digit mobile"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="tvBrand" className="block text-sm font-bold text-gray-900 mb-2">
-                      TV Brand *
-                    </label>
-                    <select
-                      id="tvBrand"
-                      name="tvBrand"
-                      value={bookingForm.tvBrand}
-                      onChange={handleFormChange}
-                      required
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors"
-                    >
-                      <option value="">Select Brand</option>
-                      {tvBrands.map((brand) => (
-                        <option key={brand} value={brand}>{brand}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="area" className="block text-sm font-bold text-gray-900 mb-2">
-                      Your Area *
-                    </label>
-                    <input
-                      type="text"
-                      id="area"
-                      name="area"
-                      value={bookingForm.area}
-                      onChange={handleFormChange}
-                      required
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors"
-                      placeholder="e.g., Nehru Nagar"
+                      placeholder="10-digit mobile number"
                     />
                   </div>
                 </div>
 
                 <div>
+                  <label htmlFor="address" className="block text-sm font-bold text-gray-900 mb-2">
+                    Your Address *
+                  </label>
+                  <textarea
+                    id="address"
+                    name="address"
+                    value={bookingForm.address}
+                    onChange={handleFormChange}
+                    required
+                    rows="2"
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors resize-none"
+                    placeholder="Enter your complete address with area, Kanpur"
+                  ></textarea>
+                </div>
+
+                <div>
                   <label htmlFor="issue" className="block text-sm font-bold text-gray-900 mb-2">
-                    TV Problem Description *
+                    TV Problem / Issue Description *
                   </label>
                   <textarea
                     id="issue"
@@ -292,43 +266,8 @@ Please confirm the service.`;
                     required
                     rows="4"
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors resize-none"
-                    placeholder="Describe the issue (e.g., screen not turning on, broken display, no sound)"
+                    placeholder="Describe the TV issue (e.g., screen not turning on, broken display, no sound, etc.)"
                   ></textarea>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="preferredDate" className="block text-sm font-bold text-gray-900 mb-2">
-                      Preferred Date
-                    </label>
-                    <input
-                      type="date"
-                      id="preferredDate"
-                      name="preferredDate"
-                      value={bookingForm.preferredDate}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="preferredTime" className="block text-sm font-bold text-gray-900 mb-2">
-                      Preferred Time
-                    </label>
-                    <select
-                      id="preferredTime"
-                      name="preferredTime"
-                      value={bookingForm.preferredTime}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-900 transition-colors"
-                    >
-                      <option value="">Select Time</option>
-                      <option value="9 AM - 12 PM">9 AM - 12 PM</option>
-                      <option value="12 PM - 3 PM">12 PM - 3 PM</option>
-                      <option value="3 PM - 6 PM">3 PM - 6 PM</option>
-                      <option value="6 PM - 8 PM">6 PM - 8 PM</option>
-                    </select>
-                  </div>
                 </div>
 
                 <button
@@ -336,11 +275,11 @@ Please confirm the service.`;
                   className="w-full bg-gray-900 text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl flex items-center justify-center text-lg"
                 >
                   <Calendar className="w-5 h-5 mr-2" />
-                  Book Service via WhatsApp
+                  Book Service Now
                 </button>
 
                 <p className="text-sm text-gray-500 text-center">
-                  By submitting, you agree to be contacted via phone/WhatsApp
+                  By submitting, you agree to be contacted for service booking
                 </p>
               </form>
             )}
@@ -369,9 +308,6 @@ Please confirm the service.`;
                     alt={issue.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-4 left-4 bg-white rounded-full w-12 h-12 flex items-center justify-center text-2xl shadow-lg">
-                    {issue.icon}
-                  </div>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-3">{issue.title}</h3>
@@ -430,7 +366,7 @@ Please confirm the service.`;
             </div>
             <div className="relative">
               <img
-                src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/65y3cp24_1000035816.png"
+                src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/e9vu89f6_1000036533.png"
                 alt="TV Fixes Starts at ₹299"
                 className="rounded-xl shadow-2xl border border-gray-700"
               />
