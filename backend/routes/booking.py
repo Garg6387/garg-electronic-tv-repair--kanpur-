@@ -4,8 +4,10 @@ import aiosmtplib
 from email.message import EmailMessage
 import os
 from datetime import datetime
+import logging
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 class BookingRequest(BaseModel):
     name: str
@@ -18,11 +20,16 @@ async def send_booking_email(booking: BookingRequest):
     """Send booking details to Garg Electronics email"""
     
     try:
-        # Email configuration
-        smtp_server = "smtp.gmail.com"
-        smtp_port = 587
-        sender_email = "noreply@gargelectronics.com"  # This will be shown as sender
-        receiver_email = "gargelectronic6387@gmail.com"
+        # Email configuration from environment variables
+        smtp_server = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+        smtp_port = int(os.getenv('EMAIL_PORT', '587'))
+        sender_email = os.getenv('EMAIL_FROM', 'gargelectronic6387@gmail.com')
+        sender_password = os.getenv('EMAIL_PASSWORD')
+        receiver_email = os.getenv('EMAIL_TO', 'gargelectronic6387@gmail.com')
+        
+        if not sender_password:
+            logger.error("Email password not configured")
+            raise HTTPException(status_code=500, detail="Email not configured")
         
         # Create email message
         message = EmailMessage()
@@ -112,31 +119,30 @@ Phone: 9565711092 | 6387857396
         
         message.add_alternative(html_content, subtype='html')
         
-        # Note: For production, you'll need to configure SMTP credentials
-        # This is a placeholder - actual email sending would require:
-        # 1. Gmail App Password or SMTP credentials
-        # 2. Environment variables for email/password
-        # For now, we'll just log the booking and return success
+        # Send email via SMTP
+        logger.info(f"Attempting to send email to {receiver_email}")
         
-        # In production, uncomment this:
-        # await aiosmtplib.send(
-        #     message,
-        #     hostname=smtp_server,
-        #     port=smtp_port,
-        #     start_tls=True,
-        #     username=os.getenv('EMAIL_USERNAME'),
-        #     password=os.getenv('EMAIL_PASSWORD'),
-        # )
+        await aiosmtplib.send(
+            message,
+            hostname=smtp_server,
+            port=smtp_port,
+            start_tls=True,
+            username=sender_email,
+            password=sender_password,
+        )
         
-        # For now, log to console
+        logger.info(f"✅ Email sent successfully to {receiver_email}")
+        
+        # Also log to console for backup
         print(f"\n{'='*60}")
-        print("📧 NEW BOOKING RECEIVED")
+        print("📧 NEW BOOKING RECEIVED & EMAIL SENT")
         print(f"{'='*60}")
         print(f"Name: {booking.name}")
         print(f"Contact: {booking.contact}")
         print(f"Address: {booking.address}")
         print(f"Issue: {booking.issue}")
         print(f"Time: {datetime.now().strftime('%d %B %Y, %I:%M %p')}")
+        print(f"Email sent to: {receiver_email}")
         print(f"{'='*60}\n")
         
         return {
@@ -144,6 +150,9 @@ Phone: 9565711092 | 6387857396
             "message": "Booking received successfully. Our team will contact you soon."
         }
         
+    except aiosmtplib.SMTPException as e:
+        logger.error(f"SMTP Error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to send email: {str(e)}")
     except Exception as e:
-        print(f"Error sending booking: {str(e)}")
+        logger.error(f"Error sending booking: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to process booking")

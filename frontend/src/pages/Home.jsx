@@ -89,7 +89,7 @@ const Home = () => {
     {
       title: 'Internal Circuit Board Repair',
       description: 'Motherboard and circuit board repair for power issues, no display, or TV not turning on. Board-level component replacement and soldering. Expert diagnosis of capacitor, IC, and transistor failures.',
-      image: 'https://customer-assets.emergentagant.com/job_tv-repair-pro-2/artifacts/jbq6lskk_1000036486.jpg',
+      image: 'https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/mwsyxbv2_1000036486.jpg',
       icon: '⚡'
     },
     {
