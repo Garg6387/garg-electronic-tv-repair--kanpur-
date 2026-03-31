@@ -368,7 +368,7 @@ const Home = () => {
               <img
                 src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/e9vu89f6_1000036533.png"
                 alt="TV Fixes Starts at ₹299"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>

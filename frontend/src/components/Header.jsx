@@ -13,7 +13,12 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-3">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_tv-repair-pro-2/artifacts/syfht7l9_1000036527.png" 
+              alt="Garg Electronics Logo" 
+              className="h-10 w-10"
+            />
             <div className="text-2xl font-bold text-gray-900">
               GARG ELECTRONICS
             </div>
