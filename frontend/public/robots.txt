@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://tv-repair-pro-2.emergent.host/sitemap.xml
+Sitemap: https://gargelectronic.com/sitemap.xml
 
 # Disallow admin or backend routes
 Disallow: /api/
